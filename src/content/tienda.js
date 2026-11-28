@@ -50,6 +50,8 @@ export const TIENDA = {
       descripcion: 'Pantalla con textura de rombos sobre base oscura, impresa en 3D. Proyecta un dibujo de luz en la pared.', detalles: ['Luz LED incluida (módulo LED redondo con cable e interruptor)'] },
     { id: 'lampara-tejida', nombre: 'Lámpara Tejida', categoria: 'lamparas', precio: 20000,
       descripcion: 'Lámpara cilíndrica con textura tejida, impresa en 3D. La luz se filtra por el relieve y deja un brillo cálido.', detalles: ['Luz LED incluida (módulo LED redondo con cable e interruptor)'] },
+    { id: 'lampara-ondulada', nombre: 'Lámpara Ondulada', categoria: 'lamparas', precio: 29000, destacado: true,
+      descripcion: 'Lámpara de mesa impresa en 3D con forma ondulada y estrías verticales finas. Prendida, la luz se filtra por las líneas y deja un brillo cálido y suave; apagada, queda como una pieza de decoración.', detalles: ['Luz LED incluida (módulo LED redondo con cable e interruptor)', 'Base negra'] },
     // ⬇ PRODUCTOS NUEVOS: la herramienta agrega las fichas acá abajo
   ],
 };

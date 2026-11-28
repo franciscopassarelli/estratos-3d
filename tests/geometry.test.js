@@ -14,6 +14,7 @@ const variants = {
   'caja-panuelos': [{}, { opening: 'slot', hole: 70, tiers: 1, texture: false }, { inner: 90, height: 100, tiers: 2, wave: 4, ribs: 60 }],
   'llavero-articulado': [{}, { text: 'Mason', font: 'archivo' }, { text: 'LIAM', font: 'bungee', split: 30 }, { text: 'Ava', font: 'pacifico', letterHeight: 12 }],
   'llavero-placa': [{}, { icon: 'sparkle', line2: 'LOGO' }, { icon: 'waves', dashes: false, border: false, size: 32 }, { line1: '', line3: '', icon: 'none' }],
+  'llavero-pelota-tenis': [{}, { layout: 'horizontal', phrasePos: 'outside' }, { namePos: 'inside' }, { phrasePos: 'outside', namePos: 'inside', seams: false }, { line1: '', name: 'Martina', size: 30 }, { name: '', layout: 'horizontal' }, { name: 'Alejandro Jr', size: 44, nameFont: 'titan' }, { line1: 'Club Los Pinos', name: 'Ñandú', font: 'bungee', phrasePos: 'outside', layout: 'horizontal' }],
   'llavero-lettering': [{}, { line2: 'slogan', symbol: 'star' }, { line1: '', line2: 'Nombre', layered: false }, { font: 'titan', line2: 'frase', symbol: 'heart' }],
   'llavero-camion': [{}, { line1: 'CORREO', line2: 'EXPRESO' }, { line1: '', line2: '' }, { length: 55, line1: 'ENVÍOS' }, { length: 95, thickness: 6, relief: 1.6, line1: 'LOGÍSTICA', line2: 'ARGENTINA' }],
   'llavero-inicial': [{}, { letter: 'L', name: 'Luca' }, { letter: 'D', name: 'Diego' }, { letter: 'A', name: 'Alejandro' }, { letter: 'o', name: 'Olivia', letterFont: 'archivo' }, { letter: 'I', name: 'Isabella María' }],

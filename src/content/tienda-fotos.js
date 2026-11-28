@@ -89,5 +89,6 @@ export default {
       1050,
       1400
     ]
-  ]
+  ],
+  "lampara-ondulada": [["lampara-ondulada.webp", 960, 1280], ["lampara-ondulada-2.webp", 960, 1280], ["lampara-ondulada-3.webp", 960, 1280]]
 };

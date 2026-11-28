@@ -126,6 +126,10 @@ export const INFO = {
     uso: 'Una placa cuadrada con tres líneas de texto enmarcadas en un círculo y un detalle abajo, pensada para marcas, emprendimientos y souvenirs. Se hace a dos colores: placa de un color y relieve de otro. Cargás la línea de arriba, la principal y la de abajo, y elegís el detalle.',
     tip: 'Para que se lea bien, usá un color oscuro para la placa y uno claro para el texto. Los textos largos se achican para entrar en el círculo, así que conviene dejar la línea principal corta.',
   },
+  'llavero-pelota-tenis': {
+    uso: 'Una pelota de tenis amarilla con costuras blancas, todo en una sola pieza sobre una placa negra que sigue el contorno. La frase del club y el nombre de la persona pueden ir dentro de la pelota (letras blancas con borde negro) o afuera, sobre la placa, con la pelota arriba o a la izquierda. Cargás los textos, elegís dónde va cada uno y los colores.',
+    tip: 'Se imprime plano. La placa negra va primero y, desde el cambio de color, la pelota, el borde, las costuras y las letras se hacen en la misma capa fina: es ideal con cambio automático de filamento. Para que el nombre se lea bien afuera, probá una tipografía gruesa o cursiva.',
+  },
   'llavero-lettering': {
     uso: 'Un llavero con dos palabras en letra cursiva, como un sticker: una chica arriba y una grande abajo, con un detalle y un subrayado curvo. La base tiene el contorno de las letras y el texto va a dos colores, así que parece un lettering hecho a mano.',
     tip: 'Probá tipografías cursivas gruesas, que salen más resistentes. Si tu impresora tiene una sola boquilla, activá la opción pensada para eso, que organiza el diseño para un solo cambio de filamento.',
