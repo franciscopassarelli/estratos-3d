@@ -7,6 +7,7 @@ import { startRouter, currentLocation } from './router.js';
 import { resolve } from './routes.js';
 import { SITE } from './config.js';
 import { trackPage, trackEvent } from './ui/analytics.js';
+import { applyCached, refreshCatalogo, liveReady } from './content/live.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
@@ -22,10 +23,17 @@ function setMeta(meta, path) {
   set('link[rel="canonical"]', 'href', SITE.url + (path === '/' ? '/' : path));
 }
 
-function render() {
+function render({ keepScroll = false } = {}) {
   cleanup();
   const { path, query, fragment } = currentLocation();
-  const { route, params } = resolve(path);
+  let { route, params } = resolve(path);
+  // Un producto creado desde el panel todavía no llegó: se espera al contenido en vivo antes de decir que no existe.
+  if (route.notFound && /^\/tienda\/[a-z0-9-]+$/.test(path) && !liveReady()) {
+    app.innerHTML = header('tienda') + '<main class="wrap shop-page"><div class="admin-loading"><span class="spinner"></span> Cargando…</div></main>' + footer();
+    bindHeader(app);
+    cleanup = () => {};
+    return;
+  }
   // Las páginas sin publicidad no pueden quedar con el script de anuncios cargado.
   if (route.noAds && !firstRender && document.querySelector('script[src*="adsbygoogle.js"]')) { location.reload(); return; }
   app.innerHTML = header(route.section) + route.render(params, query) + footer();
@@ -33,7 +41,8 @@ function render() {
   cleanup = route.mount(app, params, query) || (() => {});
   setMeta(route.meta(params), path);
   if (!route.noAds) { loadAdsense(); activateAds(app); }
-  trackPage(path, location.search);
+  if (!keepScroll) trackPage(path, location.search);
+  if (keepScroll) return;
   if (fragment) document.getElementById(fragment)?.scrollIntoView({ block: 'start' });
   else if (!firstRender) window.scrollTo(0, 0);
   firstRender = false;
@@ -45,5 +54,18 @@ document.addEventListener('click', (e) => {
   if (a) trackEvent('pedido_whatsapp', { origen: a.dataset.order, objeto: a.dataset.objeto || '' });
 });
 
-startRouter(render);
+// Contenido editable desde el panel: se muestra lo último que se vio y se actualiza apenas llega lo nuevo.
+applyCached();
+startRouter(() => render());
 renderThumbnails();
+refreshCatalogo().then((changed) => {
+  const { path } = currentLocation();
+  const { route } = resolve(path);
+  const wasMissing = route.notFound && /^\/tienda\//.test(path);
+  if ((changed && route.live) || wasMissing) {
+    if (window.__lightboxOpen) return;
+    const y = window.scrollY;
+    render({ keepScroll: !wasMissing });
+    if (!wasMissing) window.scrollTo(0, y);
+  }
+});

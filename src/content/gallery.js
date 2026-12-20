@@ -18,6 +18,7 @@
 //   categoria lamparas | cocina | decoracion | llaveros | proceso (ver CATEGORIAS abajo; «proceso» no se muestra en el inicio)
 //   fecha     AAAA-MM-DD
 import SIZES from './gallery-sizes.js';
+import { getLive } from './live.js';
 
 /** Filtros de la página «Nuestros trabajos», en este orden. Para una categoría nueva, sumala acá y usá su id en `categoria`. */
 export const CATEGORIAS = [
@@ -437,7 +438,15 @@ export const GALLERY = [
 
 
 
-/** Entradas con su foto existente y sus medidas (para reservar el espacio y que la página no salte). */
+/** Una entrada del archivo -> tarjeta con su lista de fotos (la primera es la portada; si tiene video, se reproduce en el visor). */
+const fromFile = (g) => ({
+  id: g.foto.replace(/\.webp$/, ''), ...g,
+  fotos: [{ src: `/galeria/${g.foto}`, chica: `/galeria/${g.foto.replace(/\.webp$/, '-chica.webp')}`, w: SIZES[g.foto][0], h: SIZES[g.foto][1], ...(g.video ? { video: `/galeria/${g.video}` } : {}) }],
+});
+
+/** Tarjetas de «Nuestros trabajos» con al menos una foto: las del panel si ya hay contenido en vivo, si no las de este archivo. */
 export function galleryItems() {
-  return GALLERY.filter((g) => SIZES[g.foto]).map((g) => ({ ...g, w: SIZES[g.foto][0], h: SIZES[g.foto][1] }));
+  const l = getLive();
+  if (l) return l.trabajos.filter((g) => g.fotos?.length);
+  return GALLERY.filter((g) => SIZES[g.foto]).map(fromFile);
 }

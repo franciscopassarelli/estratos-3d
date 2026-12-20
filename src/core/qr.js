@@ -2,7 +2,7 @@
 // La codificación usa qrcode-generator (MIT) en modo byte con UTF-8.
 import qrcode from 'qrcode-generator';
 import { union, rect, translate } from './geometry2d.js';
-import { normalizeContact } from '../promo/validate.js';
+import { normalizeContact } from './contact.js';
 
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
 

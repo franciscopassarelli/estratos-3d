@@ -1,11 +1,11 @@
 // Tienda: tarjetas de producto, página /tienda y ficha /tienda/<id>.
-import { TIENDA, productos, getProducto } from '../content/tienda.js';
+import { TIENDA, tiendaInfo, productos, getProducto } from '../content/tienda.js';
 import FOTOS from '../content/tienda-fotos.js';
 import { generalOrderLink } from '../content/contact.js';
 import { esc, icon, $ } from './dom.js';
 
 export const peso = (n) => '$' + Math.round(n).toLocaleString('es-AR');
-export const fotosDe = (p) => (FOTOS[p.id] || []).map(([f, w, h]) => ({ src: `/tienda/${f}`, chica: `/tienda/${f.replace(/\.webp$/, '-chica.webp')}`, w, h }));
+export const fotosDe = (p) => p.fotos || (FOTOS[p.id] || []).map(([f, w, h]) => ({ src: `/tienda/${f}`, chica: `/tienda/${f.replace(/\.webp$/, '-chica.webp')}`, w, h }));
 const precioTxt = (p) => (p.precio ? peso(p.precio) : 'Consultá el precio');
 const pedirLink = (p, color = '') => generalOrderLink(`¡Hola! Quiero comprar: ${p.nombre}${color ? ` (${color})` : ''}. Lo vi en la web de Estratos 3D.`);
 
@@ -29,7 +29,7 @@ const COMO = `
     <li><b>1 · Elegí</b><span>Mirá los productos y los colores disponibles.</span></li>
     <li><b>2 · Escribinos</b><span>Tocá «Comprar» y se abre WhatsApp con el producto ya escrito.</span></li>
     <li><b>3 · Coordinamos</b><span>Confirmamos color, pago y entrega.</span></li>
-    <li><b>4 · Lo imprimimos</b><span>Lo recibís en ${esc(TIENDA.plazo)} desde que confirmás.</span></li>
+    <li><b>4 · Lo imprimimos</b><span>Lo recibís en ${esc(tiendaInfo().plazo)} desde que confirmás.</span></li>
   </ol>`;
 
 const MAYOR = () => {
@@ -60,7 +60,7 @@ export function tiendaPage() {
     </header>
     ${cats.length > 1 ? `<div class="pp-tabs" role="group" aria-label="Categorías"><button type="button" data-cat="" aria-pressed="true">Todo <small>${list.length}</small></button>${cats.map((c) => `<button type="button" data-cat="${esc(c.id)}" aria-pressed="false">${esc(c.titulo)} <small>${c.items.length}</small></button>`).join('')}</div>` : ''}
     ${list.length ? cats.map((c) => `<section class="sp-group" data-cat="${esc(c.id)}" aria-label="${esc(c.titulo)}">${cats.length > 1 ? `<h2>${esc(c.titulo)}</h2>` : ''}<div class="sp-grid">${c.items.map((p, i) => tiendaCard(p, i < 2)).join('')}</div></section>`).join('') : '<p class="empty">Estamos cargando los productos.</p>'}
-    <p class="note sp-note">Precios por unidad, actualizados en ${esc(TIENDA.actualizado)}. Confirmamos el valor final por WhatsApp antes de imprimir.</p>
+    <p class="note sp-note">Precios por unidad, actualizados en ${esc(tiendaInfo().actualizado)}. Confirmamos el valor final por WhatsApp antes de imprimir.</p>
     ${MAYOR()}
     <section class="sp-como"><h2>Cómo comprar</h2>${COMO}</section>
     ${MEDIDA}
@@ -90,7 +90,7 @@ export function productoPage(id) {
         ${colores.length ? `<fieldset class="sp-colores"><legend>Color</legend>${colores.map((c, i) => `<label><input type="radio" name="color" value="${esc(c)}"${i === 0 ? ' checked' : ''}><span>${esc(c)}</span></label>`).join('')}</fieldset>` : ''}
         <a class="btn btn-order btn-lg sp-comprar" id="sp-comprar" data-order="tienda_ficha" data-objeto="${esc(p.nombre)}" href="${esc(pedirLink(p, colores[0] || ''))}" target="_blank" rel="noopener">${WA} Comprar por WhatsApp</a>
         ${p.detalles?.length ? `<div class="sp-incluye"><h2>Detalles</h2><ul class="sp-detalles">${p.detalles.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
-        <p class="sp-entrega">Impreso a pedido · Lo recibís en ${esc(p.plazo || TIENDA.plazo)} desde que confirmás.</p>
+        <p class="sp-entrega">Impreso a pedido · Lo recibís en ${esc(p.plazo || tiendaInfo().plazo)} desde que confirmás.</p>
       </div>
     </div>
     ${otros.length ? `<section class="sp-group"><h2>También te puede gustar</h2><div class="sp-grid">${otros.map((x) => tiendaCard(x)).join('')}</div></section>` : ''}

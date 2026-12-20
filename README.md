@@ -17,9 +17,9 @@ npm run build:artifact # un único HTML (Three.js por CDN) en dist-artifact/
 
 Seguí **PUBLICAR.md**: dominio, hosting, datos de `src/config.js`, Search Console y AdSense, paso a paso.
 
-## Sorteos
+## Panel de contenido
 
-Página pública, base de datos y panel privado: ver **SORTEOS.md**.
+Fotos y textos de la tienda y de «Nuestros trabajos» se cargan desde `/admin` (se guardan en la base D1). Ver **CATALOGO.md**.
 
 ## Arquitectura
 
@@ -45,11 +45,9 @@ src/
     save.js         Descarga directa o .zip vía capacidad "downloads" del artifact
   viewer/Viewer.js  Visor Three.js (Z arriba, mm, cama de referencia, OrbitControls)
   ui/               Inicio, catálogo, editor, ayuda, anuncios (marcadores), miniaturas
-  content/promos.js Sorteos y promociones (textos, fechas, premios)
-  promo/validate.js Validación de inscripciones (compartida con el servidor)
-  ui/promo.js       Página pública del sorteo
-  ui/admin.js       Panel privado /admin
-functions/          API en Cloudflare Pages Functions (/api/sorteos, /api/admin)
+  content/live.js   Contenido en vivo (/api/catalogo) con respaldo en tienda.js y gallery.js
+  ui/admin.js       Panel privado /admin (adminCatalogo.js se baja solo al entrar)
+functions/          API en Cloudflare Pages Functions (/api/catalogo, /media, /api/admin)
 server/             Utilidades del servidor: sesión, D1, respuestas
 migrations/         Esquema de la base D1
 tools/

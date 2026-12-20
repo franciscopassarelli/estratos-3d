@@ -17,6 +17,8 @@
 //   plazo         (opcional) por ejemplo '3 a 5 días'; si falta se usa el general
 //   destacado     (opcional) true = aparece en el inicio
 //   oculto        (opcional) true = no se muestra (por ejemplo, sin stock)
+import { getLive } from './live.js';
+
 export const TIENDA = {
   plazo: 'unos 2 días',
   actualizado: 'noviembre 2026',
@@ -56,6 +58,9 @@ export const TIENDA = {
   ],
 };
 
-export const getProducto = (id) => TIENDA.productos.find((p) => p.id === id && !p.oculto);
-export const productos = () => TIENDA.productos.filter((p) => !p.oculto);
+/** Plazo y fecha de precios (los del panel si ya hay contenido en vivo). */
+export const tiendaInfo = () => { const l = getLive()?.tienda; return { ...TIENDA, plazo: l?.plazo || TIENDA.plazo, actualizado: l?.actualizado || TIENDA.actualizado }; };
+const lista = () => { const l = getLive(); return l ? l.productos.map((p) => ({ ...p, oculto: false })) : TIENDA.productos; };
+export const getProducto = (id) => lista().find((p) => p.id === id && !p.oculto);
+export const productos = () => lista().filter((p) => !p.oculto);
 export const destacados = () => { const d = productos().filter((p) => p.destacado); return d.length ? d : productos().slice(0, 4); };

@@ -10,17 +10,16 @@ export function bindLightbox(root) {
     if (!a || !root.contains(a) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     const links = [...root.querySelectorAll('a.gal-photo')].filter((l) => !l.closest('[hidden]'));
-    const items = links.map((l) => {
+    const fotosDe = (l) => { try { const s = JSON.parse(l.dataset.fotos || ''); if (Array.isArray(s) && s.length) return s; } catch { /* sin lista */ } return [{ src: l.dataset.poster || l.getAttribute('href'), video: l.dataset.video || '' }]; };
+    const itemsOf = (l, fotos) => {
       const fig = l.closest('figure');
-      return {
-        src: l.dataset.poster || l.getAttribute('href'),
-        video: l.dataset.video || '',
-        alt: l.querySelector('img')?.alt || '',
-        title: fig?.querySelector('figcaption b')?.textContent || '',
-        who: fig?.querySelector('.gal-who')?.innerHTML || '',
-        cta: fig?.querySelector('.gal-cta')?.outerHTML || '',
-      };
-    });
+      const meta = { title: fig?.querySelector('figcaption b')?.textContent || '', who: fig?.querySelector('.gal-who')?.innerHTML || '', cta: fig?.querySelector('.gal-cta')?.outerHTML || '' };
+      return fotos.map((f) => ({ src: f.src, video: f.video || '', alt: f.alt || l.querySelector('img')?.alt || '', ...meta }));
+    };
+    // Una tarjeta con varias fotos abre solo sus fotos; si tiene una sola, se recorren las portadas de todas
+    const own = fotosDe(a);
+    if (own.length > 1) { open(itemsOf(a, own), 0); return; }
+    const items = links.flatMap((l) => itemsOf(l, fotosDe(l).slice(0, 1)));
     open(items, links.indexOf(a));
   };
   root.addEventListener('click', onClick);

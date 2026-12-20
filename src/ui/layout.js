@@ -1,6 +1,5 @@
 import { icon, esc } from './dom.js';
 import { SITE } from '../config.js';
-import { featuredPromo } from '../content/promos.js';
 import { activeEvent, EVENTS } from '../content/events.js';
 import { OBJECTS, CATEGORIES, categoriesOf } from '../objects/index.js';
 
@@ -35,7 +34,6 @@ export function header(section) {
 
 /** Menú lateral (compu): logo, botón Crear y secciones con ícono y nombre. */
 function sideNav(cur) {
-  const promo = featuredPromo();
   return `
   <aside class="side-nav" aria-label="Navegación principal">
     <a class="side-logo" href="/" aria-label="${esc(SITE.name)}, inicio"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span></a>
@@ -54,7 +52,6 @@ function sideNav(cur) {
       <a href="/guias"${cur('guias')}>${icon.book}<span>Guías</span></a>
       <a href="/ayuda"${cur('ayuda')}>${icon.help}<span>Ayuda</span></a>
     </nav>
-    ${promo ? `<div class="side-bottom"><a class="side-promo" href="/sorteos/${esc(promo.slug)}" title="${esc(promo.title)}">${icon.gift}<span>Sorteo</span><i class="side-dot" aria-hidden="true"></i></a></div>` : ''}
   </aside>`;
 }
 

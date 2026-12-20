@@ -25,11 +25,6 @@ export const SITE = {
   },
 };
 
-// ---- Sorteos ----
-// Clave pública (site key) de Cloudflare Turnstile para el formulario de sorteos.
-// Vacío = sin verificación anti-robots visible (igual hay otras protecciones). Ver SORTEOS.md.
-SITE.turnstileSiteKey = '';
-
 // ---- Google Analytics 4 ----
 // ID de medición tal como lo muestra Analytics: 'G-XXXXXXXXXX'. Vacío = sin Analytics.
 SITE.gaId = 'G-G98H26X4CD';

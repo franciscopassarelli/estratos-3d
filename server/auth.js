@@ -8,7 +8,7 @@ export function authConfig(env) {
   const password = env.ADMIN_PASSWORD || '';
   const secret = env.SESSION_SECRET || '';
   if (password.length < 12 || secret.length < 32) {
-    throw new HttpError(503, 'El panel no está configurado: faltan ADMIN_PASSWORD (12+ caracteres) o SESSION_SECRET (32+ caracteres). Revisá SORTEOS.md.');
+    throw new HttpError(503, 'El panel no está configurado: faltan ADMIN_PASSWORD (12+ caracteres) o SESSION_SECRET (32+ caracteres). Revisá CATALOGO.md.');
   }
   return { password, secret };
 }

@@ -41,7 +41,7 @@ export const handle = (fn) => async (context) => {
 };
 
 export function requireDb(env) {
-  if (!env.DB) throw new HttpError(503, 'La base de datos todavía no está conectada. Revisá SORTEOS.md.');
+  if (!env.DB) throw new HttpError(503, 'La base de datos todavía no está conectada. Revisá CATALOGO.md.');
   return env.DB;
 }
 

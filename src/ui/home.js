@@ -1,11 +1,10 @@
-import { featuredPromo } from '../content/promos.js';
 import { esc, icon } from './dom.js';
 import { galleryItems } from '../content/gallery.js';
 import { activeEvent } from '../content/events.js';
 import { galleryCard } from './pages.js';
 import { bindLightbox } from './lightbox.js';
 import { generalOrderLink } from '../content/contact.js';
-import { TIENDA, destacados, productos } from '../content/tienda.js';
+import { tiendaInfo, destacados, productos } from '../content/tienda.js';
 import { tiendaCard, fotosDe, peso } from './tienda.js';
 import { OBJECTS } from '../objects/index.js';
 
@@ -44,7 +43,6 @@ export function homePage() {
     </section>
 
     ${(() => { const ev = activeEvent(); return ev ? `<div class="wrap"><a class="event-banner" href="${ev.path}"><span class="event-banner-icon">${icon.tree}</span><span><b>Especial ${esc(ev.label)}</b><span>${esc(ev.aviso)}</span></span>${icon.arrow}</a></div>` : ''; })()}
-    ${(() => { const p = featuredPromo(); return p ? `<div class="wrap"><a class="promo-banner" href="/sorteos/${esc(p.slug)}"><span class="promo-banner-tag">Sorteo</span><span><b>${esc(p.title)}</b><span>Anotate gratis y participá por premios impresos en 3D.</span></span>${icon.arrow}</a></div>` : ''; })()}
 
 
     <div class="wrap"><section class="sp-band">
@@ -70,7 +68,7 @@ export function homePage() {
         <li><b>1 · Elegí</b><span>Mirá los productos y los colores disponibles.</span></li>
         <li><b>2 · Escribinos</b><span>Tocá «Comprar» y se abre WhatsApp con el producto ya escrito.</span></li>
         <li><b>3 · Coordinamos</b><span>Confirmamos color, pago y entrega.</span></li>
-        <li><b>4 · Lo imprimimos</b><span>Lo recibís en ${esc(TIENDA.plazo)} desde que confirmás.</span></li>
+        <li><b>4 · Lo imprimimos</b><span>Lo recibís en ${esc(tiendaInfo().plazo)} desde que confirmás.</span></li>
       </ol>
     </section>
 

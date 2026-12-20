@@ -154,10 +154,6 @@ export function privacyPage() {
       <h2>Estadísticas de visitas</h2>
       <p>Para saber cuánta gente usa el sitio y qué páginas sirven más, usamos Cloudflare Web Analytics, que no usa cookies ni guarda datos que te identifiquen${analyticsEnabled() ? ', y Google Analytics, que usa cookies para contar visitas y ver cómo se navega el sitio (páginas vistas, país aproximado, tipo de dispositivo). Google Analytics no recibe tu nombre ni tus datos de contacto. Si visitás el sitio desde el Espacio Económico Europeo, el Reino Unido o Suiza, no se usan cookies de medición sin tu consentimiento. Podés bloquear Google Analytics con el <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">complemento oficial de inhabilitación</a>' : ''}.</p>
 
-      <h2>Sorteos y promociones</h2>
-      <p>Si te anotás en un sorteo, guardamos tu nombre, el medio de contacto que elegiste (WhatsApp, email o Instagram), la fecha de inscripción y, si viniste desde un enlace de difusión, de dónde llegaste. Para evitar inscripciones automáticas también guardamos una huella cifrada de tu conexión, que no permite conocer tu dirección IP.</p>
-      <p>Usamos esos datos solo para organizar el sorteo y contactar a quien gane. No los compartimos con nadie y los eliminamos dentro de los 90 días de finalizado el sorteo. Del ganador publicamos únicamente el nombre y la inicial del apellido. Podés pedir que borremos tu inscripción en cualquier momento escribiendo a la dirección de contacto.</p>
-
       <h2>Datos técnicos</h2>
       <p>Como cualquier sitio web, el servidor de alojamiento puede registrar datos técnicos de cada visita, como la dirección IP, el navegador y la página visitada, con fines de seguridad y funcionamiento.</p>
 
@@ -231,22 +227,29 @@ export function notFoundPage() {
   </main>`;
 }
 
-/** Tarjeta de una foto de «Nuestros trabajos» (también se usa en el inicio). */
+/** Tarjeta de «Nuestros trabajos» (también se usa en el inicio): la portada y, si tiene más, un contador de fotos. */
 export function galleryCard(g, eager = false) {
   const obj = g.diseno ? getObject(g.diseno) : null;
-  const small = `/galeria/${g.foto.replace(/\.webp$/, '-chica.webp')}`;
+  const fotos = g.fotos || [];
+  const f = fotos[0];
+  if (!f) return '';
   const cta = g.producto && getProducto(g.producto)
     ? `<a class="gal-cta" href="/tienda/${esc(g.producto)}">Ver en la tienda ${icon.arrow}</a>`
     : obj ? `<a class="gal-cta" href="/crear/${obj.id}" title="${esc(obj.name)}">Diseñá el tuyo ${icon.arrow}</a>` : '';
+  const alt = g.alt || g.titulo;
+  // El visor abre todas las fotos de la tarjeta (o solo la portada de cada una si la tarjeta tiene una sola)
+  const set = JSON.stringify(fotos.map((x) => ({ src: x.src, video: x.video || '', alt })));
   return `
     <figure class="gal-item" data-cat="${esc(g.categoria || '')}">
-      <a class="gal-photo${g.video ? ' gal-video' : ''}" href="/galeria/${esc(g.video || g.foto)}"${g.video ? ` data-video="/galeria/${esc(g.video)}" data-poster="/galeria/${esc(g.foto)}"` : ''} aria-label="${g.video ? 'Ver el video' : 'Ver la foto en grande'}: ${esc(g.titulo)}">
-        <img src="${small}" srcset="${small} 640w, /galeria/${esc(g.foto)} ${g.w}w" sizes="(max-width: 560px) 92vw, 380px"
-          width="${g.w}" height="${g.h}" alt="${esc(g.alt || g.titulo)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
-        ${g.video ? '<span class="gal-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : ''}
+      <a class="gal-photo${f.video ? ' gal-video' : ''}" href="${esc(f.video || f.src)}" data-fotos="${esc(set)}" aria-label="${f.video ? 'Ver el video' : fotos.length > 1 ? `Ver las ${fotos.length} fotos` : 'Ver la foto en grande'}: ${esc(g.titulo)}">
+        <img src="${esc(f.chica)}" srcset="${esc(f.chica)} 640w, ${esc(f.src)} ${f.w}w" sizes="(max-width: 560px) 92vw, 380px"
+          width="${f.w}" height="${f.h}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
+        ${f.video ? '<span class="gal-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : ''}
+        ${fotos.length > 1 ? `<span class="gal-multi" aria-hidden="true">${icon.gallery}${fotos.length}</span>` : ''}
       </a>
       <figcaption>
         <b>${esc(g.titulo)}</b>
+        ${g.descripcion ? `<span class="gal-desc">${esc(g.descripcion)}</span>` : ''}
         ${cta}
       </figcaption>
     </figure>`;

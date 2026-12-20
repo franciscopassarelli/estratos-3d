@@ -6,9 +6,7 @@ import { GUIDES, getGuide } from './content/guides.js';
 import { homePage, mountHome } from './ui/home.js';
 import { catalogPage, mountCatalog } from './ui/catalog.js';
 import { editorPage, mountEditor } from './ui/editor.js';
-import { promoPage, mountPromo } from './ui/promo.js';
 import { adminPage, mountAdmin } from './ui/admin.js';
-import { PROMOS, getPromo } from './content/promos.js';
 import { helpPage, aboutPage, contactPage, termsPage, privacyPage, guidesIndexPage, guidePage, galleryPage, mountGallery, eventPage, mountEvent, notFoundPage, mountContent } from './ui/pages.js';
 import { EVENTS } from './content/events.js';
 import { bindLightbox } from './ui/lightbox.js';
@@ -41,7 +39,7 @@ function objectDescription(o, max = 155) {
 
 export const ROUTES = [
   {
-    pattern: /^\/$/, section: 'inicio',
+    pattern: /^\/$/, section: 'inicio', live: true,
     meta: () => ({ title: `${SITE.name}: lámparas y objetos impresos en 3D`, description: 'Lámparas, porta cápsulas y objetos para tu casa, diseñados e impresos en 3D. Elegí tu producto y comprá por WhatsApp, con precio por mayor.' }),
     render: () => homePage(), mount: (root) => mountHome(root),
   },
@@ -74,18 +72,12 @@ export const ROUTES = [
     render: ([slug]) => guidePage(slug), mount: (root) => mountContent(root),
   },
   {
-    // Sorteos: fuera de Google y sin publicidad.
-    pattern: /^\/sorteos\/([a-z0-9-]+)$/, section: '', noAds: true,
-    meta: ([slug]) => { const p = getPromo(slug); return { title: p ? `${p.title} | ${SITE.name}` : `Sorteo | ${SITE.name}`, description: p ? p.intro : '', noindex: true }; },
-    render: ([slug]) => promoPage(slug), mount: (root, [slug], query) => mountPromo(root, slug, query),
-  },
-  {
     pattern: /^\/admin$/, section: '', noAds: true,
     meta: () => ({ title: `Panel | ${SITE.name}`, description: '', noindex: true }),
     render: () => adminPage(), mount: (root) => mountAdmin(root),
   },
   {
-    pattern: /^\/galeria$/, section: 'galeria',
+    pattern: /^\/galeria$/, section: 'galeria', live: true,
     meta: () => ({ title: `Nuestros trabajos: piezas impresas en 3D | ${SITE.name}`, description: 'Lámparas, llaveros y objetos que imprimimos en Estratos 3D, fotografiados tal cual salen de la impresora. Mirá los trabajos y pedí el tuyo.' }),
     render: () => galleryPage(), mount: (root) => { const off = bindLightbox(root); const off2 = mountGallery(root); return () => { off(); off2(); }; },
   },
@@ -95,12 +87,12 @@ export const ROUTES = [
     render: () => eventPage(ev.id), mount: (root) => mountEvent(root, ev.id),
   })),
   {
-    pattern: /^\/tienda$/, section: 'tienda',
+    pattern: /^\/tienda$/, section: 'tienda', live: true,
     meta: () => ({ title: `Tienda: lámparas y objetos impresos en 3D | ${SITE.name}`, description: 'Lámparas, porta cápsulas y más, impresos en 3D por Estratos 3D. Mirá los precios, elegí el color y comprá por WhatsApp. Precio por mayor.' }),
     render: () => tiendaPage(), mount: (root) => mountTienda(root),
   },
   {
-    pattern: /^\/tienda\/([a-z0-9-]+)$/, section: 'tienda',
+    pattern: /^\/tienda\/([a-z0-9-]+)$/, section: 'tienda', live: true,
     exists: ([id]) => !!getProducto(id),
     meta: ([id]) => { const p = getProducto(id); const tail = ` | ${SITE.name}`; const t = `${p.nombre} impreso en 3D`; return { title: (t + tail).length <= 60 ? t + tail : p.nombre + tail, description: `${p.descripcion || p.nombre} Comprá por WhatsApp.`.slice(0, 155) }; },
     render: ([id]) => productoPage(id), mount: (root, [id]) => mountTienda(root, id),
@@ -132,7 +124,7 @@ export function resolve(path) {
 
 /** Páginas que se generan como HTML pero no van al sitemap. */
 export function hiddenPaths() {
-  return ['/admin', ...PROMOS.filter((p) => p.visible).map((p) => `/sorteos/${p.slug}`)];
+  return ['/admin'];
 }
 
 /** Todas las rutas públicas (para el HTML estático y el sitemap). */
